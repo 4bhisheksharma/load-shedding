@@ -1,32 +1,37 @@
-# React + TypeScript + Vite
+<p align="center"><img src="public/favicon.svg" width="88" height="88" alt=""></p>
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+<h1 align="center">Load Shedding</h1>
 
-Currently, two official plugins are available:
+<p align="center">Get a family through the power cuts<br><a href="https://loadshedding.usethisweb.com">loadshedding.usethisweb.com</a></p>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![A cut-open family house in Kathmandu in the evening, with lights on in every room](docs/wide.jpg)
 
-## React Compiler
+For years, evenings in Nepal were planned around a timetable that said when the power would go. This is one of those evenings. There’s rice to cook, a tank to fill, homework to finish and a match at eight, and only so many amps to do it with.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## What you can do
 
-## Expanding the Oxlint configuration
+- Switch things on and off to get everything done before ten
+- Read the timetable: a mark shows whether each job will finish before the lights go
+- Keep under the limit, or push the fuse back up in the dark
+- Play 24 evenings that bring in the fridge, the iron, low voltage and neighbours who hang a wire on yours, and then as many more as you like
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+<p align="center"><img src="docs/phone-1.jpg" width="260" alt="The same house at eight, with the football match about to start"></p>
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+It works on phones, tablets and computers. All the sound is made in the browser, and the speaker button turns it off.
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Where the facts come from
+
+- [Kul Man Ghising](https://en.wikipedia.org/wiki/Kul_Man_Ghising)
+- [From power-less to powerful, World Bank](https://www.worldbank.org/en/news/feature/2019/11/25/power-less-to-powerful)
+- [The man who gave us light, The Kathmandu Post](https://kathmandupost.com/national/2019/02/15/kulman-ghising-the-man-who-gave-us-light)
+- [Load-shedding ends, My Republica](https://myrepublica.nagariknetwork.com/news/41730/)
+
+## Credits
+
+- Set in Teko and Mukta, under the SIL Open Font License, served by way of [Fontsource](https://fontsource.org).
+
+## Licence
+
+© 2026 Abhishek Sharma. All rights reserved. See [LICENSE](LICENSE). The work of others is listed in [licences.txt](public/licences.txt).
+
+Part of [Use This Web](https://usethisweb.com), a collection of small sites.

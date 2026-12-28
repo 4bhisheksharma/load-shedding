@@ -1,15 +1,17 @@
-/* Kathmandu after dark. The only bright things on the page are the ones that have power. */
+/* One house in Kathmandu, on an evening when the power comes and goes. */
 :root {
-  --ground: #10201f;
-  --ink: #f6f3e6;
+  --ground: #0f1b33;
+  --ink: #fff8ea;
   --font: 'Mukta', system-ui, sans-serif;
   --display: 'Teko Variable', 'Mukta', system-ui, sans-serif;
   --bar-weight: 600;
-  --tag: #ffc861;
-  --tag-ink: #10201f;
   --focus: #ffe08f;
   --bulb: #ffc861;
   --alarm: #ff6a4d;
+  --dark: #3a211a;
+  --sheet: #fffaf0;
+  --sheet-ink: #3a211a;
+  --veil: rgb(8 14 30 / 0.62);
 }
 
 .page {
@@ -21,7 +23,6 @@
   overflow: clip;
   user-select: none;
   -webkit-user-select: none;
-  background: #07171c;
 }
 
 .bar-name {
@@ -31,6 +32,14 @@
   translate: 0 0.125rem;
 }
 
+.home-page {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  container-type: size;
+}
+
 .view {
   position: absolute;
   inset: 0;
@@ -38,321 +47,373 @@
   height: 100%;
 }
 
-.shift {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-/* The clock, the meter and the chances you have left. */
+/* The clock, the fuse and the timetable. */
 .hud {
   position: relative;
   z-index: 3;
   display: grid;
-  grid-template: 'clock chances' auto 'power power' auto / 1fr auto;
+  grid-template: 'clock amps' auto 'times times' auto / 1fr auto;
   align-items: center;
-  gap: 0 1rem;
+  gap: 0.125rem 1.5rem;
   padding: 0 1rem;
+  text-shadow: 0 1px 8px rgb(8 14 30 / 0.5);
   pointer-events: none;
-  text-shadow: 0 1px 10px rgb(4 18 22 / 0.65);
 }
 
 .clock {
   grid-area: clock;
-  font: 600 2.875rem / 1 var(--display);
+  font: 600 2.5rem/1 var(--display);
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  translate: 0 0.1875rem;
 }
 
-.chances {
-  grid-area: chances;
-  display: flex;
-  gap: 0.25rem;
+.clock small {
+  font-size: 1.375rem;
+  font-weight: 500;
 }
 
-.chances svg {
-  width: 1.5rem;
-  height: 2rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.amps {
+  grid-area: amps;
+  text-align: right;
 }
 
-.chances .good .glass {
-  fill: var(--bulb);
-  stroke: var(--bulb);
+.amps p {
+  font: 500 1.1875rem/1.1 var(--display);
 }
 
-.chances .good .wire {
-  stroke: #7a4d06;
-}
-
-.chances .good {
-  filter: drop-shadow(0 0 7px rgb(255 190 90 / 0.75));
-}
-
-.chances .gone {
-  opacity: 0.55;
-}
-
-.chances .gone .wire {
-  stroke-dasharray: 5 6;
-}
-
-.power {
-  grid-area: power;
-}
-
-.power p {
+.amps b {
   font-weight: 600;
-  font-size: 1.0625rem;
-  line-height: 1.35;
-}
-
-.power b {
-  display: inline-block;
-  min-width: 1.1em;
-  font: 600 1.625rem / 1 var(--display);
   font-variant-numeric: tabular-nums;
-  text-align: center;
-  translate: 0 0.125rem;
 }
 
 .meter {
-  position: relative;
-  height: 0.875rem;
-  border-radius: 0.4375rem;
-  overflow: hidden;
-  background: rgb(4 18 22 / 0.7);
-  box-shadow: 0 0 0 1.5px rgb(246 243 230 / 0.35);
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.1875rem;
 }
 
-.used {
-  position: absolute;
-  inset: 0;
+.meter i {
+  width: 0.75rem;
+  height: 0.8125rem;
+  border-radius: 0.1875rem;
+  background: rgb(8 14 30 / 0.5);
+  box-shadow: inset 0 0 0 1.5px rgb(255 248 234 / 0.4);
+}
+
+.meter .full {
   background: var(--bulb);
-  transform: scaleX(var(--used));
-  transform-origin: left;
-  transition: transform 220ms cubic-bezier(0.2, 0.9, 0.3, 1), background-color 150ms;
+  box-shadow: none;
 }
 
-/* Anything past this line isn't there to be used. */
-.limit {
-  position: absolute;
-  inset: 0;
-  left: calc(var(--supply) * 100%);
-  border-left: 3px solid var(--ink);
-  background: repeating-linear-gradient(-45deg, rgb(246 243 230 / 0.16) 0 4px, transparent 0 9px);
-  transition: left 400ms ease-out;
-}
-
-.hot .used {
+.meter .extra {
   background: var(--alarm);
+  box-shadow: none;
 }
 
-.hot p {
-  color: #ffb3a0;
+.meter .theirs {
+  background: #e06fd0;
+  box-shadow: none;
 }
 
-.hot .meter {
-  animation: shake 180ms linear infinite;
+.meter .none {
+  display: none;
+}
+
+.meter.over {
+  animation: shake 180ms infinite;
 }
 
 @keyframes shake {
   25% {
-    transform: translateX(-2px);
+    translate: -2px 0;
   }
   75% {
-    transform: translateX(2px);
+    translate: 2px 0;
   }
+}
+
+.times {
+  grid-area: times;
+  position: relative;
+  margin-top: 1.125rem;
+}
+
+.track {
+  position: relative;
+  height: 1.125rem;
+  overflow: hidden;
+  border-radius: 0.5625rem;
+  background: var(--bulb);
+  box-shadow: 0 1px 10px rgb(8 14 30 / 0.35);
+}
+
+.track i {
+  position: absolute;
+  inset: 0 auto 0 0;
+}
+
+.track .cut {
+  inset: 0;
+  background: #16223f;
+  box-shadow: inset 0 0 0 1.5px rgb(255 248 234 / 0.28);
+}
+
+.track .loose {
+  inset: 0;
+  background: linear-gradient(90deg, transparent, #16223f);
+}
+
+.track .low {
+  inset: 0;
+  background: #c98a4a;
+}
+
+.track .past {
+  background: rgb(8 14 30 / 0.45);
+}
+
+.hand {
+  position: absolute;
+  top: -0.25rem;
+  width: 0.25rem;
+  height: 1.625rem;
+  margin-left: -0.125rem;
+  border-radius: 0.125rem;
+  background: #fff;
+  box-shadow: 0 0 0 1.5px rgb(8 14 30 / 0.5);
+}
+
+.hours {
+  position: relative;
+  height: 1.25rem;
+  font: 500 1rem/1.35 var(--display);
+}
+
+.hours span {
+  position: absolute;
+  translate: -50% 0;
+}
+
+.hours span:nth-child(1) {
+  left: 0;
+  translate: 0 0;
+}
+
+.hours span:nth-child(2) {
+  left: 20%;
+}
+
+.hours span:nth-child(3) {
+  left: 40%;
+}
+
+.hours span:nth-child(4) {
+  left: 60%;
+}
+
+.hours span:nth-child(5) {
+  left: 80%;
+}
+
+.hours span:nth-child(6) {
+  left: 100%;
+  translate: -100% 0;
+}
+
+.mark {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+.kick {
+  position: absolute;
+  top: -1.0625rem;
+  display: grid;
+  justify-items: center;
+  height: 1rem;
+  border-bottom: 3px solid #7fe08f;
+}
+
+.kick .mark {
+  width: 0.9375rem;
+  height: 0.9375rem;
+  margin-top: -0.125rem;
+}
+
+.end {
+  position: absolute;
+  top: -0.1875rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-left: -0.75rem;
+  border-radius: 50%;
+  background: #fffaf0;
+  color: var(--dark);
+  opacity: 0;
+  scale: 0.4;
+  transition:
+    opacity 160ms,
+    scale 260ms cubic-bezier(0.3, 1.5, 0.6, 1),
+    background-color 160ms;
+}
+
+.end .mark {
+  width: 1.0625rem;
+  height: 1.0625rem;
+}
+
+.end.seen {
+  opacity: 1;
+  scale: 1;
+}
+
+.end.late {
+  background: var(--alarm);
+  color: #fff;
 }
 
 .hole {
+  position: relative;
   flex: 1;
   min-height: 0;
-  margin-top: 0.5rem;
+  margin: 0.25rem 0.5rem 0;
 }
 
-.area {
+/* The things you can switch. */
+.thing {
   position: absolute;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
   border-radius: 0.75rem;
 }
 
-.area:disabled {
-  opacity: 0;
-}
-
-.area:focus-visible {
-  outline-offset: -2px;
-}
-
-.label {
-  display: grid;
-  grid-template: 'name amount' auto 'candle candle' auto / auto auto;
-  justify-content: center;
-  align-items: center;
-  gap: 0 0.4375rem;
-  height: 2.75rem;
-  padding: 0.25rem 0.625rem 0.375rem;
-  border-radius: 0.625rem;
-  transition: background-color 200ms, scale 200ms;
-}
-
-@media (hover: hover) {
-  .area:hover .label {
-    background: rgb(246 243 230 / 0.12);
-  }
-}
-
-.area:active .label {
-  scale: 0.95;
-}
-
-.name {
-  grid-area: name;
-  font: 500 1.375rem / 1 var(--display);
-  white-space: nowrap;
-  translate: 0 0.125rem;
-}
-
-.amount {
-  grid-area: amount;
+.tag {
+  position: absolute;
   display: flex;
   align-items: center;
-  gap: 0.1875rem;
-  font: 500 1.375rem / 1 var(--display);
-  font-variant-numeric: tabular-nums;
-  color: rgb(246 243 230 / 0.78);
+  gap: 0.25rem;
+  overflow: hidden;
+  padding: 0.1875rem 0.5rem 0;
+  border-radius: 0.5rem;
+  background: rgb(18 22 40 / 0.78);
+  box-shadow: 0 0 0 1.5px rgb(255 248 234 / 0.55);
+  font: 600 1.0625rem/1.15 var(--display);
+  white-space: nowrap;
+  translate: -50% -50%;
+  transition:
+    background-color 160ms,
+    color 160ms,
+    scale 160ms;
 }
 
-.need {
-  translate: 0 0.125rem;
+.tag > * {
+  position: relative;
 }
 
-.amount svg {
-  width: 0.5625rem;
-  height: 0.875rem;
-  fill: currentColor;
+.tag .need {
+  opacity: 0.8;
+  font-weight: 500;
 }
 
-.on .amount {
+.tag .icon {
+  display: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: -0.1875rem;
+}
+
+.tag .icon path {
+  stroke-width: 3.4;
+}
+
+.fill {
+  position: absolute !important;
+  inset: 0;
+  background: rgb(255 200 97 / 0.42);
+  transform: scaleX(var(--level, 0));
+  transform-origin: left;
+}
+
+.thing[data-state='on'] .tag {
+  background: #fff1cf;
+  box-shadow: 0 0 0 1.5px var(--bulb), 0 0 18px rgb(255 200 97 / 0.65);
+  color: var(--dark);
+}
+
+.thing[data-state='on'] .fill {
+  background: var(--bulb);
+}
+
+.thing[data-state='candle'] .tag,
+.thing[data-state='waiting'] .tag {
+  box-shadow: 0 0 0 1.5px var(--bulb);
   color: var(--bulb);
 }
 
-/* Patience is a candle, and it only burns in the dark. */
-.candle {
-  grid-area: candle;
-  position: relative;
-  height: 0.375rem;
-  margin: 0.25rem 0.375rem 0 0;
-  border-radius: 0.1875rem;
-  background: rgb(4 18 22 / 0.65);
+.thing[data-state='done'] {
+  cursor: default;
 }
 
-.candle i {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: calc(var(--left, 1) * 100%);
-  border-radius: inherit;
-  background: #efe6cc;
+.thing[data-state='done'] .tag {
+  background: #2f8a58;
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.5);
 }
 
-.off .candle i::after {
-  content: '';
-  position: absolute;
-  right: -0.3125rem;
-  bottom: -0.0625rem;
-  width: 0.5625rem;
-  height: 0.8125rem;
-  border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
-  background: radial-gradient(circle at 50% 72%, #fff6d0 0 22%, #ffb443 48%, #f0702c 100%);
-  box-shadow: 0 0 10px 2px rgb(255 160 60 / 0.55);
-  transform-origin: 50% 100%;
-  animation: flame 640ms ease-in-out infinite alternate;
+.thing[data-state='done'] .need,
+.thing[data-state='hot'] .need,
+.thing[data-state='done'] .fill,
+.thing[data-state='hot'] .fill {
+  display: none;
 }
 
-@keyframes flame {
-  from {
-    transform: scale(0.9, 0.94) rotate(-3deg);
-  }
-  to {
-    transform: scale(1, 1.1) rotate(3deg);
+.thing[data-state='done'] .icon {
+  display: block;
+}
+
+.thing[data-state='hot'] .tag,
+.thing.alarm .tag {
+  background: var(--alarm);
+  box-shadow: 0 0 0 1.5px #fff;
+  color: #fff;
+  animation: nudge 420ms infinite;
+}
+
+.thing.alarm .fill {
+  background: rgb(120 20 8 / 0.4);
+}
+
+@keyframes nudge {
+  50% {
+    scale: 1.1;
   }
 }
 
-.cross .label {
-  background: rgb(150 38 18 / 0.72);
-  animation: worry 480ms ease-in-out infinite;
+.here .tag {
+  animation: here 1.1s ease-in-out infinite;
 }
 
-.cross .candle i {
+@keyframes here {
+  50% {
+    box-shadow: 0 0 0 1.5px #fff, 0 0 0 0.5rem rgb(255 248 234 / 0.3);
+  }
+}
+
+.fuse .tag {
   background: var(--alarm);
 }
 
-@keyframes worry {
-  30% {
-    transform: rotate(-1.6deg);
-  }
-  70% {
-    transform: rotate(1.6deg);
-  }
+.hook .tag {
+  background: #c93bb4;
 }
 
-.cry {
-  position: absolute;
-  z-index: 1;
-  top: 18%;
-  left: 50%;
-  padding: 0.25rem 0.75rem 0.1875rem;
-  border-radius: 1rem 1rem 1rem 0.25rem;
-  font: 600 1.1875rem / 1.35 'Mukta', sans-serif;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transform: translateX(-50%);
+.thing:active .tag {
+  scale: 0.94;
 }
 
-.cheer {
-  background: var(--bulb);
-  color: #2a1c02;
-  animation: cry 1.5s cubic-bezier(0.2, 1.3, 0.4, 1);
-}
-
-.groan {
-  background: #0b2124;
-  color: #cfe0da;
-  box-shadow: 0 0 0 1.5px rgb(207 224 218 / 0.35);
-  animation: cry 1.4s cubic-bezier(0.2, 1.1, 0.4, 1);
-}
-
-.call {
-  background: var(--alarm);
-  color: #2b0a02;
-  animation: cry 3.2s cubic-bezier(0.2, 1.3, 0.4, 1);
-}
-
-@keyframes cry {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, 1rem) scale(0.6);
-  }
-  14%,
-  72% {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -0.875rem);
+@media (hover: hover) {
+  .thing:not(:disabled):hover .tag {
+    scale: 1.06;
   }
 }
 
@@ -360,345 +421,361 @@
   position: relative;
   z-index: 3;
   display: grid;
-  align-items: center;
-  align-self: center;
+  place-items: center;
   min-height: 3.25rem;
-  max-width: 40rem;
-  margin: 0.25rem 1rem max(0.5rem, env(safe-area-inset-bottom));
-  font-weight: 600;
+  padding: 0.125rem 1rem max(0.5rem, env(safe-area-inset-bottom));
   font-size: 1.0625rem;
-  line-height: 1.35;
+  line-height: 1.3;
   text-align: center;
   text-wrap: balance;
-  text-shadow: 0 1px 8px rgb(4 18 22 / 0.8);
+  text-shadow: 0 1px 6px rgb(8 14 30 / 0.8);
   pointer-events: none;
-  animation: arrive 280ms ease-out;
 }
 
-@keyframes arrive {
-  from {
-    opacity: 0;
-    transform: translateY(0.375rem);
-  }
+.news span {
+  animation: rise 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* The night's timetable, like the ones people kept on the fridge. */
-.report {
+/* What the evening holds, and how it went. */
+.card {
   position: absolute;
-  z-index: 6;
-  inset: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  place-items: center;
-  padding: 1rem;
-  overflow: auto;
-  background: rgb(7 23 28 / 0.55);
-  animation: fade 500ms ease-out;
+  z-index: 4;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  left: 50%;
+  width: min(27rem, 100% - 1.5rem);
+  max-height: calc(100cqh - 6.5rem);
+  overflow-y: auto;
+  padding: 1rem 1.25rem 1.25rem;
+  border-radius: 1.25rem;
+  background: #fffaf0;
+  box-shadow: 0 0.5rem 2.5rem rgb(8 14 30 / 0.45);
+  color: var(--dark);
+  translate: -50% 0;
+  animation: rise 340ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
+.card h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 600 2rem/1.1 var(--display);
 }
 
-.report > div {
-  width: min(32rem, 100%);
-  padding: 1.25rem 1.375rem 1.375rem;
-  border-radius: 1rem;
-  background: #f6f3e6;
-  color: #10201f;
-  animation: rise 420ms cubic-bezier(0.2, 0.9, 0.3, 1);
-}
-
-.report h2 {
-  font: 600 2.5rem / 1 var(--display);
-}
-
-.report p {
-  margin-top: 0.125rem;
+.card p {
   font-size: 1.0625rem;
   line-height: 1.4;
 }
 
-.report table {
-  width: 100%;
-  margin: 0.875rem 0 1.125rem;
-  border-collapse: separate;
-  border-spacing: 0 0.25rem;
+.todo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr));
+  gap: 0.25rem 0.75rem;
+  margin-top: 0.625rem;
+  font-size: 1rem;
+  line-height: 1.35;
 }
 
-.report th {
-  width: 1%;
-  padding: 0 0.75rem 0 0;
-  font: 500 1.1875rem / 1 var(--display);
-  text-align: left;
-  white-space: nowrap;
-}
-
-.report tbody td {
-  position: relative;
-  height: 1.125rem;
-  padding: 0;
-  border-radius: 0.1875rem;
-  overflow: hidden;
-  background: #17363a;
-}
-
-.report td i {
-  position: absolute;
-  inset: 0 auto 0 0;
-  background: #ffbd4a;
-}
-
-.report tfoot td {
+.todo li {
   display: flex;
-  justify-content: space-between;
-  padding: 0;
-  font-size: 0.875rem;
-  line-height: 1.2;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.todo .mark {
+  color: #b4532e;
 }
 
 .buttons {
   display: flex;
-  gap: 0.625rem;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
 }
 
 .buttons button {
-  flex: 1;
-  min-height: 3rem;
-  padding: 0.1875rem 1rem 0;
-  border: 2px solid #10201f;
-  border-radius: 0.625rem;
-  font: 500 1.5rem / 1 var(--display);
-  white-space: nowrap;
-  transition: background-color 150ms, color 150ms;
+  min-height: 2.875rem;
+  padding: 0.1875rem 1.125rem 0;
+  border-radius: 1.4375rem;
+  font: 600 1.3125rem/1 var(--display);
+  transition: scale 120ms;
+}
+
+.buttons button:active {
+  scale: 0.96;
 }
 
 .buttons .main {
-  background: #10201f;
-  color: #ffc861;
+  flex: 1;
+  background: var(--bulb);
+}
+
+.buttons .quiet {
+  box-shadow: inset 0 0 0 1.5px rgb(58 33 26 / 0.3);
 }
 
 .buttons .round {
-  flex: none;
   display: grid;
+  flex: none;
   place-items: center;
-  width: 3rem;
+  width: 2.875rem;
   padding: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgb(58 33 26 / 0.3);
 }
 
-@media (hover: hover) {
-  .buttons button:not(.main):hover {
-    background: rgb(16 32 31 / 0.1);
+.lamps {
+  display: flex;
+  gap: 0.125rem;
+}
+
+.lamp {
+  width: 1.375rem;
+}
+
+.lamp path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lamp .glass {
+  fill: #eadfcb;
+}
+
+.lamp .wire {
+  stroke: #b9a88c;
+  stroke-width: 1.2;
+}
+
+.lamp .cap {
+  stroke: #b9a88c;
+  stroke-width: 2;
+}
+
+.lamp.lit .glass {
+  fill: var(--bulb);
+}
+
+.lamp.lit .wire {
+  stroke: #a2631a;
+}
+
+.lamp.lit .cap {
+  stroke: #8f7a5c;
+}
+
+.earned {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.earned li {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  color: #8a7663;
+}
+
+.earned .got {
+  color: var(--dark);
+}
+
+.earned .lamp {
+  width: 2.25rem;
+}
+
+.earned .got .lamp {
+  filter: drop-shadow(0 0 8px rgb(255 190 80 / 0.9));
+  animation: light 500ms cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+
+.earned .got:nth-child(2) .lamp {
+  animation-delay: 160ms;
+}
+
+.earned .got:nth-child(3) .lamp {
+  animation-delay: 320ms;
+}
+
+@keyframes light {
+  from {
+    opacity: 0;
+    scale: 0.5;
   }
-
-  .buttons .main:hover {
-    background: #1c3a38;
-  }
 }
 
-.report :focus-visible,
-.sheet :focus-visible {
-  outline-color: #17705a;
-}
-
-.sheet {
-  --sheet: #f6f3e6;
-  --sheet-ink: #10201f;
-}
-
+/* The list of evenings. */
 .sheet h2 {
+  font: 600 2rem/1.1 var(--display);
+}
+
+.tonight {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 3.75rem;
+  margin-top: 0.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 1rem;
+  background: #16223f;
+  color: #fff8ea;
+  text-align: left;
+}
+
+.tonight b,
+.tonight small {
+  display: block;
+}
+
+.tonight b {
+  font: 600 1.5rem/1.1 var(--display);
+}
+
+.tonight small {
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.tonight .lamp:not(.lit) .glass {
+  fill: #33415f;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.25rem, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.list button {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  padding: 0.5rem 0 0.4375rem;
+  border-radius: 0.875rem;
+  background: #f3e6cd;
+}
+
+.list b {
+  font: 600 1.625rem/1 var(--display);
+}
+
+.list .lamp {
+  width: 0.875rem;
+}
+
+.list button:disabled {
+  opacity: 0.45;
+}
+
+.list [aria-current],
+.tonight[aria-current] {
+  box-shadow: 0 0 0 3px var(--bulb);
+}
+
+.rules {
+  display: grid;
+  gap: 0.375rem;
+  margin-top: 0.75rem;
+}
+
+.rules div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  align-items: start;
+}
+
+.rules dt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   font-weight: 600;
-  font-size: 2rem;
 }
 
-.back {
-  min-height: 2.75rem;
-  margin-top: 1rem;
-  padding: 0.125rem 1rem 0;
-  border: 2px solid currentColor;
-  border-radius: 0.625rem;
-  font: 500 1.375rem / 1 var(--display);
+.rules .mark {
+  color: #b4532e;
 }
 
-/* One line across the top when there's room for it. */
-@media (min-width: 48rem) and (min-height: 30.01rem) {
+/* Small houses: the label goes on two lines. */
+@container (max-width: 47rem) {
+  .tag {
+    flex-direction: column;
+    gap: 0;
+    padding: 0.125rem 0.3125rem 0;
+    border-radius: 0.375rem;
+    font-size: 0.9375rem;
+    line-height: 1;
+  }
+}
+
+/* Wide pages keep everything above the house on one line. */
+@container (min-width: 48rem) {
   .hud {
-    grid-template: 'clock power chances' auto / auto minmax(0, 34rem) auto;
-    justify-content: space-between;
-    gap: 1.75rem;
+    grid-template: 'clock times amps' auto / auto minmax(0, 1fr) auto;
+    gap: 2rem;
     padding: 0 1.5rem;
   }
 
-  .clock {
-    font-size: 3.75rem;
+  .times {
+    margin-top: 0.875rem;
   }
 
-  .chances {
-    justify-self: end;
-  }
-
-  .chances svg {
-    width: 1.875rem;
-    height: 2.5rem;
+  .meter {
+    margin-top: 0.125rem;
   }
 
   .news {
-    font-size: 1.25rem;
+    font-size: 1.1875rem;
   }
 
-  .name,
-  .amount {
-    font-size: 1.625rem;
-  }
-
-  .cry {
-    font-size: 1.5rem;
+  .card {
+    bottom: 2rem;
   }
 }
 
-@media (min-width: 100rem) and (min-height: 56rem) {
-  .name,
-  .amount {
-    font-size: 2rem;
-  }
-
-  .label {
-    height: 3rem;
-  }
-
-  .news {
-    font-size: 1.5rem;
-  }
-}
-
-/* Phones held sideways: everything at the top shares one line. */
-@media (max-height: 30rem) {
-  .bar {
-    min-height: 3rem;
-  }
-
-  .bar-name {
-    display: none;
-  }
-
+/* A phone on its side. */
+@container (max-height: 22rem) {
   .hud {
-    grid-template: 'clock power chances' auto / auto minmax(0, 1fr) auto;
-    gap: 0.875rem;
-    margin: -3rem 6.75rem 0 4.25rem;
-    min-height: 3rem;
-    padding: 0;
+    grid-template: 'clock times amps' auto / auto minmax(0, 1fr) auto;
+    gap: 1rem;
+    margin-top: -0.375rem;
   }
 
   .clock {
-    min-width: 6.25rem;
-    font-size: 2.125rem;
+    font-size: 1.75rem;
   }
 
-  .power p {
+  .times {
+    margin-top: 0.625rem;
+  }
+
+  .hours {
+    height: 1rem;
     font-size: 0.9375rem;
-    line-height: 1.2;
-  }
-
-  .power b {
-    font-size: 1.375rem;
-  }
-
-  .chances svg {
-    width: 1.25rem;
-    height: 1.6875rem;
-  }
-
-  .hole {
-    margin-top: 0;
+    line-height: 1.1;
   }
 
   .news {
     min-height: 1.75rem;
-    margin-top: 0;
+    padding-bottom: 0.125rem;
     font-size: 1rem;
   }
 
-  .name,
-  .amount {
-    font-size: 1.25rem;
-  }
-
-  .label {
-    height: 2.375rem;
-    padding-block: 0.125rem 0.25rem;
-  }
-
-  .report {
-    padding: 0.625rem;
-  }
-
-  .report > div {
-    display: grid;
-    grid-template: 'title table' auto 'text table' 1fr 'buttons table' auto / minmax(0, 1fr) minmax(0, 1.25fr);
-    gap: 0 1.375rem;
-    width: min(46rem, 100%);
-    padding: 1rem 1.125rem;
-  }
-
-  .report table {
-    grid-area: table;
-    margin: 0;
-  }
-
-  .report h2 {
-    font-size: 2.125rem;
-  }
-
-  .buttons {
-    grid-area: buttons;
-    gap: 0.5rem;
-    margin-top: 0.75rem;
-  }
-
-  .buttons button {
-    min-height: 2.75rem;
-    padding-inline: 0.5rem;
-    font-size: 1.3125rem;
-  }
-
-  .buttons .round {
-    width: 2.75rem;
+  .card {
+    bottom: 0.5rem;
+    max-height: calc(100cqh - 1rem);
+    padding: 0.75rem 1.25rem 0.875rem;
   }
 }
 
-@media (max-width: 23rem) {
-  .clock {
-    font-size: 2.375rem;
-  }
-
-  .name,
-  .amount {
-    font-size: 1.1875rem;
-  }
-
-  .label {
-    padding-inline: 0.25rem;
-  }
-
-  .cry {
-    font-size: 1rem;
-  }
-
-  .report > div {
-    padding-inline: 1.125rem;
-  }
-
-  .buttons {
-    gap: 0.5rem;
-  }
-
-  .buttons button {
-    padding-inline: 0.5rem;
-  }
-
-  .buttons .round {
-    padding: 0;
+@media (max-width: 359px) {
+  .bar-name {
+    font-size: 1.375rem;
   }
 }

@@ -1,5 +1,6 @@
 import { between, pick, seeded, type Random } from './kit/maths.ts'
-import type { PlaceName } from './grid.ts'
+
+export type PlaceName = 'thamel' | 'patan' | 'swayambhu' | 'baneshwor' | 'hospital' | 'balaju' | 'kirtipur' | 'bhaktapur'
 
 /** Every neighbourhood is drawn 200 units wide, standing on y = 0. */
 export const WIDE = 200
