@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { END, Evening, kinds, START, things, type News, type Plan, type Thing } from './evening.ts'
 import { Bar } from './kit/Bar.tsx'
+import { Help } from './kit/Help.tsx'
 import { Icon } from './kit/Icon.tsx'
 import { recall, remember } from './kit/memory.ts'
 import { Sheet } from './kit/Sheet.tsx'
@@ -453,7 +454,7 @@ export default function App() {
         <button type="button" className="tool" aria-label="All evenings" title="All evenings" onClick={() => setSheet('list')}>
           <Icon name="timer" />
         </button>
-        <button type="button" className="tool" aria-label="How to play" title="How to play" onClick={() => setSheet('about')}>
+        <button type="button" className="tool" aria-label="Help" title="Help" onClick={() => setSheet('about')}>
           <Icon name="help" />
         </button>
       </Bar>
@@ -506,10 +507,22 @@ export default function App() {
         </ol>
       </Sheet>
 
-      <Sheet open={sheet === 'about'} title="Before the lights go" onClose={() => setSheet(null)}>
-        <p>The bar at the top is tonight’s timetable. Yellow means power, dark means none. Get everything done by ten.</p>
-        <p>Tap a thing to switch it on or off. While it runs, a small mark on the timetable shows when it’ll be finished. If the mark is red, the power goes first.</p>
-        <p>Everything you run takes some amps. Go over the limit and the fuse blows. You’ll have to push it back up, by the front door.</p>
+      <Help
+        open={sheet === 'about'}
+        title="How to play"
+        onClose={() => setSheet(null)}
+        steps={[
+          ['Your goal', 'Get everything done by ten.'],
+          ['The bar at the top', 'Yellow means there’s power. Dark means there’s none.'],
+          ['Switch things on', 'Tap a thing to turn it on or off. A red mark means the power goes before it’s done.'],
+          ['The fuse', 'Too many things at once and it blows. Tap it, by the front door, to fix it.'],
+        ]}
+        more={
+          <p>
+              In dry winters, Nepal had power cuts for up to 18 hours a day. They ended in Kathmandu in 2016 and across the country in 2018. Until then, everybody planned their evenings around the timetable, and the whole street shouted when the lights came back: <span lang="ne">बत्ती आयो!</span> (batti aayo, “the power’s here”).
+            </p>
+        }
+      >
         <dl className="rules">
           {(
             [
@@ -530,10 +543,7 @@ export default function App() {
             </div>
           ))}
         </dl>
-        <p>
-          In dry winters, Nepal had power cuts for up to 18 hours a day. They ended in Kathmandu in 2016 and across the country in 2018. Until then, everybody planned their evenings around the timetable, and the whole street shouted when the lights came back: <span lang="ne">बत्ती आयो!</span> (batti aayo, “the power’s here”).
-        </p>
-      </Sheet>
+      </Help>
     </div>
   )
 }
