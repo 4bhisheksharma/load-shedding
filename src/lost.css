@@ -1,0 +1,48 @@
+/* The page for addresses that lead nowhere. */
+.lost-glass {
+  fill: #2c3c63;
+  stroke: #8496c2;
+  stroke-width: 7;
+  transition: fill 120ms;
+}
+
+.lost-wire {
+  stroke: #8496c2;
+}
+
+.glow,
+.lost-lamps {
+  opacity: 0;
+  transition: opacity 200ms;
+}
+
+.lost[data-on] .lost-glass {
+  fill: #ffc861;
+  stroke: #ffe3a8;
+}
+
+.lost[data-on] .lost-wire {
+  stroke: #b3541a;
+}
+
+.lost[data-on] .glow,
+.lost[data-on] .lost-lamps {
+  opacity: 1;
+}
+
+.lost[data-on] .lost-zero {
+  animation: flicker 700ms steps(1);
+}
+
+@keyframes flicker {
+  0%,
+  22%,
+  40% {
+    opacity: 0.45;
+  }
+  10%,
+  30%,
+  52% {
+    opacity: 1;
+  }
+}

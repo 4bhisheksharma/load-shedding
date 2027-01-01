@@ -9,6 +9,6 @@ import { Support } from './kit/Support.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Support siteName="Load Shedding" />
+    <Support siteName="Load Shedding" line="If you got dinner cooked before the lights went, this one’s on you." />
   </StrictMode>,
 )
